@@ -1,0 +1,16 @@
+# Maintainer: Bruno Goncalves <bigbruno@gmail.com>
+
+pkgname=network-manager-disable-random-mac
+pkgver=$(date +%y.%m.%d)
+pkgrel=$(date +%H%M)
+pkgdesc="BigLinux Wi-Fi defaults: driver options, scan MAC randomization and power saving off"
+arch=('any')
+url="https://github.com/biglinux/$pkgname"
+license=('GPL-3.0-or-later')
+makedepends=('git')
+source=("git+$url.git")
+sha256sums=('SKIP')
+
+package() {
+	cp -r --no-preserve=ownership "$srcdir/$pkgname/$pkgname/usr" "$pkgdir/"
+}
